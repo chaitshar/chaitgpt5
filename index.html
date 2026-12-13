@@ -285,6 +285,46 @@ dialog.lb::backdrop{background:rgba(8,8,8,.92)}
  .t{grid-template-columns:minmax(0,1fr)}.t .strip{grid-column:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.yt-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid currentColor;border-bottom:2px solid currentColor;margin-top:18px}
+.yt-hero div{padding:18px 16px 16px 0}
+.yt-hero div+div{padding-left:18px;border-left:1px solid rgba(245,196,0,.35)}
+.yt-hero b{display:block;font:900 clamp(34px,4.2vw,58px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+.yt-hero span{display:block;font-size:13.5px;margin-top:8px;opacity:.85}
+.yt-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:30px}
+.yt-grid h4{font:800 18px Fraunces,serif;margin:0 0 34px}
+.day{position:relative;display:grid;grid-template-columns:6fr 6fr 6fr 6fr;height:96px;border:2px solid currentColor}
+.seg{padding:10px 10px 8px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12.5px;line-height:1.25}
+.seg i{font-style:normal;font-size:20px;line-height:1;margin-bottom:auto}
+.seg b{font:800 16px Fraunces,serif}
+.seg.n{grid-column:1;background:var(--r);color:#111}
+.seg.m{grid-column:2;background:rgba(245,196,0,.16)}
+.seg.a{grid-column:3;background:rgba(245,196,0,.08)}
+.day::after{content:"";grid-column:4;grid-row:1;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(245,196,0,.12) 6px 7px)}
+.peak{position:absolute;top:-24px;left:calc(var(--h)/24*100%);transform:translateX(-50%);font-size:12px;font-weight:700;line-height:1;white-space:nowrap;color:var(--r)}
+.peak::after{content:"";position:absolute;left:50%;top:16px;height:8px;border-left:2px solid var(--r)}
+.hrs{display:flex;justify-content:space-between;font-size:11.5px;opacity:.7;margin-top:6px}
+.small{font-size:13px;opacity:.8;margin:12px 0 0;max-width:46em}
+.yt-top ol{list-style:none;margin:0;padding:0;counter-reset:r}
+.yt-top li{counter-increment:r;display:flex;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid rgba(245,196,0,.25);font-weight:600}
+.yt-top li::before{content:counter(r);font:900 26px/1 Fraunces,serif;color:var(--r);width:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1.5px solid currentColor;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.chips li.hot{background:#f5c400;color:#111;border-color:transparent}
+.chips small{font-weight:500;opacity:.75;margin-left:4px}
+.chips .flag{vertical-align:-2px}
+.tabs{display:flex;gap:6px;margin:30px 0 14px;flex-wrap:wrap}
+.tabs button{font:700 14px inherit;font-family:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:99px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#f5c400;color:#111;border-color:#f5c400}
+.tl[hidden]{display:none}
+.tl small{display:block;color:var(--r);font-weight:700;margin-top:2px}
+.shift{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid currentColor;margin-top:26px;padding-top:16px}
+.shift b{display:block;font:900 clamp(26px,2.8vw,38px)/1 Fraunces,serif}
+.shift b i{font-style:normal;color:var(--r)}
+.shift span{display:block;font-size:13.5px;margin-top:8px;opacity:.85}
+.shift .wk{display:flex;gap:12px;align-items:center}
+.shift .wk .who-img{flex:none}
+@media (max-width:760px){.yt-hero{grid-template-columns:repeat(2,minmax(0,1fr))}.yt-hero div:nth-child(3){border-left:0;padding-left:0}.yt-grid,.shift{grid-template-columns:1fr}.seg span{display:none}}
 </style>
 </head>
 <body>
@@ -389,66 +429,62 @@ dialog.lb::backdrop{background:rgba(8,8,8,.92)}
  <div class="np" id="np" role="tabpanel" aria-live="polite"></div>
 
  <h3 class="also">The other screen</h3>
- <p class="sub">YouTube, read from two years of watch history (14,524 videos, Nov 2024 to Nov 2026) and every like since 2013. Times are India time.</p>
-<div class="stats">
-  <div><b>39%</b><span>of watching starts between midnight and 5 AM. Peak hour: 1 AM, Sunday.</span></div>
-  <div><b>102 days</b><span>longest daily streak. Oct 2025: 2,009 videos. July 2026: 41.</span></div>
-  <div><b>30%</b><span>of watches come from my 702 subscriptions. The algorithm runs this house.</span></div>
-  <div><b>7,837</b><span>likes, starting with a Nerf war video on 23 Sep 2013.</span></div>
+ <p class="sub">YouTube: 14,524 videos watched in two years, every like since 2013, and the 2026 Recap.</p>
+ <div class="yt-hero">
+  <div><b>1,520</b><span>channels in 2026, 4× the average viewer</span></div>
+  <div><b>0.3%</b><span>top RocaNews viewers worldwide</span></div>
+  <div><b>39%</b><span>of watching after midnight</span></div>
+  <div><b>7,837</b><span>likes since 2013</span></div>
  </div>
- <div class="cards3">
-  <div><b>Comedy</b><span>A quarter of everything. Theo Von, Rogan clips, Akaash Singh, SubwayTakes.</span></div>
-  <div><b>Exit planning</b><span>116 "living in" videos: <img class="flag" src="flags/at.svg" alt="Austria" width="20" height="15"> <img class="flag" src="flags/de.svg" alt="Germany" width="20" height="15"> <img class="flag" src="flags/se.svg" alt="Sweden" width="20" height="15"></span></div>
-  <div><b>Self-belief</b><span>My own channel is my fourth most watched.</span></div>
+
+ <div class="yt-grid">
+  <div class="yt-day">
+   <h4>A day on YouTube</h4>
+   <div class="day" role="img" aria-label="Night is peak watch time, peaking at 1 AM; mornings are economics and AI, afternoons comedy and travel">
+    <div class="seg n"><i>☾</i><b>Night</b><span>investigations, documentaries</span></div>
+    <div class="seg m"><i>☀</i><b>Morning</b><span>economics, AI</span></div>
+    <div class="seg a"><i>◐</i><b>Afternoon</b><span>comedy, travel</span></div>
+    <em class="peak" style="--h:1">peak 1 AM</em>
+   </div>
+   <div class="hrs"><span>12 AM</span><span>6</span><span>12 PM</span><span>6</span><span>12 AM</span></div>
+   <p class="small">Longest daily streak: 102 days. 30% of watches come from my 702 subscriptions; the algorithm picks the rest.</p>
+  </div>
+  <div class="yt-top">
+   <h4>Top channels, 2026</h4>
+   <ol>
+    <li>RocaNews</li><li>Passenger Paramvir</li><li>Daily Dose of Internet</li><li>Tanmay Bhat</li><li>Tyler Oliveira</li>
+   </ol>
+   <p class="small">Mine is my fourth most watched overall. Self-belief.</p>
+  </div>
  </div>
- <h4 class="tlh">YouTube Recap 2026</h4>
- <div class="stats">
-  <div><b>1,520</b><span>channels watched this year, four times the average viewer.</span></div>
-  <div><b>Top 0.3%</b><span>of RocaNews viewers worldwide.</span></div>
-  <div><b>20</b><span>topics in one year, led by American travel, tech and AI, Indian pop culture and memes, global economics and stand-up.</span></div>
+
+ <h4 class="tlh">What I watch</h4>
+ <ul class="chips">
+  <li class="hot">Comedy <small>¼ of everything</small></li>
+  <li>American travel</li><li>Tech and AI</li><li>Indian memes</li><li>Global economics</li><li>Stand-up</li>
+  <li>Theo Von</li><li>Rogan clips</li><li>Akaash Singh</li><li>SubwayTakes</li>
+  <li class="hot">"Living in" <small>116 videos</small> <img class="flag" src="flags/at.svg" alt="Austria" width="20" height="15"> <img class="flag" src="flags/de.svg" alt="Germany" width="20" height="15"> <img class="flag" src="flags/se.svg" alt="Sweden" width="20" height="15"></li>
+ </ul>
+
+ <div class="tabs" role="tablist" aria-label="Timelines">
+  <button type="button" role="tab" aria-selected="true" data-t="t26">2026 by month</button>
+  <button type="button" role="tab" aria-selected="false" data-t="tyr">Each year</button>
+  <button type="button" role="tab" aria-selected="false" data-t="tlk">Likes by era</button>
  </div>
- <ol class="tl rank">
-  <li><b>1</b>RocaNews</li>
-  <li><b>2</b>Passenger Paramvir</li>
-  <li><b>3</b>Daily Dose of Internet</li>
-  <li><b>4</b>Tanmay Bhat</li>
-  <li><b>5</b>Tyler Oliveira</li>
+ <ol class="tl" id="t26" role="tabpanel">
+  <li><b>Jan</b>Bali</li><li><b>Feb</b>Thailand</li><li><b>Aug</b>US road trip</li><li><b>Oct</b>AI deep dives</li>
  </ol>
- <div class="cards3">
-  <div><b>Morning</b><span>Most focused: global economic news and AI trends.</span></div>
-  <div><b>Afternoon</b><span>Most exploratory: comedy sketches and travel vlogs.</span></div>
-  <div><b>Night</b><span>Peak watch time: real-life investigations and documentaries.</span></div>
- </div>
- <h4 class="tlh">2026, by month</h4>
- <ol class="tl">
-  <li><b>Jan</b>Bali adventurer phase</li>
-  <li><b>Feb</b>Thailand trip energy: Chiang Mai, Pattaya</li>
-  <li><b>Aug</b>US road trip mode: ranking all 50 states</li>
-  <li><b>Oct</b>Tech and AI deep dives</li>
+ <ol class="tl" id="tyr" role="tabpanel" hidden>
+  <li><b>2022</b>Sidemen, commentary</li><li><b>2023</b>Gaming, tech</li><li><b>2024</b>Self-improvement, travel <small>most creative</small></li><li><b>2025</b><small>most focused</small></li><li><b>2026</b>America, AI research <small>most transformative</small></li>
  </ol>
- <h4 class="tlh">YouTube's verdict on each year</h4>
- <ol class="tl">
-  <li><b>2022</b>The Sidemen and social commentary</li>
-  <li><b>2023</b>Gaming and tech exploration</li>
-  <li><b>2024</b>Self-improvement and travel. Most creative year.</li>
-  <li><b>2025</b>Most focused year.</li>
-  <li><b>2026</b>American journeys and AI research. Most transformative year.</li>
+ <ol class="tl" id="tlk" role="tabpanel" hidden>
+  <li><b>2013</b>Nerf wars</li><li><b>2016</b>NoCopyrightSounds</li><li><b>2017</b>The Sidemen</li><li><b>2018</b>Fortnite, PewDiePie, JEE (briefly)</li><li><b>2020</b>MrBeast, Dobrik</li><li><b>2021</b>Live PD, gym</li><li><b>2023</b>Counter-Strike</li><li><b>2025</b>Stand-up at 2 AM</li>
  </ol>
- <h4 class="tlh">Likes, by era</h4>
- <ol class="tl">
-  <li><b>2013</b>Nerf wars</li>
-  <li><b>2016</b>NoCopyrightSounds</li>
-  <li><b>2017</b>The Sidemen</li>
-  <li><b>2018</b>Fortnite, PewDiePie, JEE lectures (briefly)</li>
-  <li><b>2020</b>MrBeast, David Dobrik</li>
-  <li><b>2021</b>Live PD, the gym</li>
-  <li><b>2023</b>Counter-Strike</li>
-  <li><b>2025</b>Stand-up after midnight</li>
- </ol>
- <div class="stats two">
-  <div><b>10 min → 1:34</b><span>median liked video, 2019 against 2026.</span></div>
-  <div><b>70% → 13%</b><span>rap's share of my liked songs, 2022 against 2026.</span></div>
-  <div><span class="who-img" id="weeknd"></span><b>2,341</b><span>Spotify likes, The Weeknd on top with 63.</span></div>
+
+ <div class="shift">
+  <div><b>10:00 <i>→</i> 1:34</b><span>median liked video, 2019 vs 2026</span></div>
+  <div><b>70% <i>→</i> 13%</b><span>rap in my liked songs, 2022 vs 2026</span></div>
+  <div class="wk"><span class="who-img" id="weeknd"></span><div><b>2,341</b><span>Spotify likes, The Weeknd top with 63</span></div></div>
  </div>
 </div></section>
 
@@ -534,6 +570,10 @@ document.getElementById('track').innerHTML = SIDEB.map((p, i) => {
 
 const AR = window.ARTISTS || {};
 const av = (n, big) => AR[n] ? `<img class="av${big ? ' big' : ''}" src="${esc(AR[n].img)}" alt="" width="64" height="64" loading="lazy" title="${esc(n)}, photo by ${esc(AR[n].by)}, ${esc(AR[n].lic)}">` : `<span class="av${big ? ' big' : ''} ini" aria-hidden="true">${esc(n.slice(0,2))}</span>`;
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); document.getElementById(x.dataset.t).hidden = !on; });
+}));
 const wk = document.getElementById('weeknd'); if (wk) wk.outerHTML = av('The Weeknd', 'big');
 const tr = id => 'https://open.spotify.com/track/' + encodeURIComponent(id);
 const cover = n => AR[n] ? `<img src="${esc(AR[n].img)}" alt="" loading="lazy" title="${esc(n)}, photo by ${esc(AR[n].by)}, ${esc(AR[n].lic)}">` : `<span class="ini" aria-hidden="true">${esc(n.slice(0, 2))}</span>`;
