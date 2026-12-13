@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaitanya Sharma</title>
+<meta name="claude:search" content="A personal website laid out like the liner notes of an album: a scrapbook side, a photo gallery, a tracklist where every Instagram post is a track with its caption and song, and five years of Spotify Wrapped top songs. School-bus yellow, black and white with red accents, chunky serif titles. Also: personal homepage, photo archive, music taste page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,100,1&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --y:light-dark(#f5c400,#141208);--yi:light-dark(#141414,#f5c400);
+ --p:light-dark(#fffdf8,#0f0f0f);--pi:light-dark(#141414,#ecebe6);--mute:light-dark(#5d5a52,#9b988f);
+ --k:#0d0d0d;--ki:#f1efe8;--r:light-dark(#d62718,#ff5a47);--line:light-dark(#141414,#3a3a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--p);color:var(--pi);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--r)}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;line-height:1.02;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(52px,9vw,128px)}
+@font-face{font-family:"Rozha One";src:url(fonts/rozha-deva.woff2) format("woff2");unicode-range:U+0900-097F,U+200C-200D;font-display:swap}
+.hi{font-family:"Rozha One",serif;font-weight:400;color:var(--r);font-variation-settings:normal;letter-spacing:0}
+.name,.dual{position:relative;isolation:isolate}
+.name .hi{display:block;font-size:.74em;line-height:.9;margin:0 0 -.68em .06em;opacity:.95}
+.tr-name{font-size:14px;opacity:.7;margin:.3em 0 0}
+.dual .hi .tr{font:italic 500 15px/1 "Instrument Sans",sans-serif;color:currentColor;letter-spacing:.01em;margin-left:.5em;vertical-align:.7em}
+.gl{font-style:italic;opacity:.75}
+.t .gl{display:block;font-size:16px;margin-top:4px}
+.name .en,.dual .en{position:relative;z-index:1}
+.dual{padding-top:.42em}
+.dual .hi{position:absolute;left:.02em;top:-.08em;font-size:.92em;line-height:1;z-index:0;opacity:.9}
+.hero dd .hi{font-size:1.15em;line-height:1}
+
+h2{font-size:clamp(34px,5vw,56px)}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.y{background:var(--y);color:var(--yi)}
+.k{background:var(--k);color:var(--ki)}
+.k a:hover{color:#f5c400}
+.lede{font-size:clamp(19px,2vw,23px);max-width:34em;margin:.6em 0 0}
+.sub{color:var(--mute);max-width:40em;margin:.8em 0 0}
+.k .sub{color:#a8a59c}
+.y .sub{color:inherit;opacity:.8}
+
+nav{position:sticky;top:0;z-index:5;background:var(--y);color:var(--yi);border-bottom:2px solid var(--yi);padding:10px max(5vw,16px)}
+nav .in{display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap}
+nav b{font-family:Fraunces,serif;font-weight:900;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:28px 0 0;font-size:16px;border-top:2px solid currentColor;padding-top:16px;max-width:34em}
+.hero dt{font-weight:700}.hero dd{margin:0}
+.snap{background:#fff;padding:12px 12px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);rotate:2deg;max-width:380px;justify-self:center;color:#141414}
+.snap img{aspect-ratio:4/5;object-fit:cover;object-position:50% 85%;width:100%;height:auto}
+.snap.round{background:none;padding:0;box-shadow:none;rotate:0deg;border-radius:50%;max-width:400px;width:100%}
+.snap.round img{aspect-ratio:1;border-radius:50%;object-position:50% 50%;border:6px solid var(--y,#f5c400);box-shadow:0 0 0 2px var(--yi,#141414),0 24px 50px -20px rgba(0,0,0,.6)}
+.snap p{margin:10px 2px 0;font:italic 16px/1.35 "Instrument Sans",sans-serif}
+
+.work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:30px}
+.jobs{list-style:none;margin:0;padding:0;border-top:2px solid #f1efe8}
+.jobs li{display:grid;grid-template-columns:7.5em 40px minmax(0,1fr);align-items:start;gap:4px 18px;padding:16px 0;border-bottom:1px solid #3a3a36}
+.jobs .when{color:#a8a59c;font-size:15px;padding-top:3px}
+.jobs b{font-size:18px}.jobs b span{font-weight:400;color:#c9c6bc}
+.jobs p{margin:4px 0 0;color:#c9c6bc;font-size:16px}
+.logo{width:40px;height:40px;border-radius:6px;background:#fff}
+.mono{display:grid;place-items:center;color:#111;font:900 15px Fraunces,serif}
+.edh{font-size:28px;margin:48px 0 14px}
+.i{width:24px;height:24px;border-radius:50%;border:1.5px solid #a8a59c;background:none;color:#f1efe8;font:italic 700 14px/1 Fraunces,serif;cursor:pointer;vertical-align:2px;margin-left:4px;position:relative;display:inline-grid;place-items:center;padding:0;box-sizing:border-box}
+.i::after{content:"";position:absolute;inset:-10px}
+.i:hover,.i:focus-visible{background:#f5c400;color:#111;border-color:#f5c400}
+.pop{max-width:min(440px,90vw);padding:20px 22px;border:0;border-radius:4px;background:#f5c400;color:#111;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pop::backdrop{background:rgba(0,0,0,.35)}
+.pop p{margin:8px 0 0;font-size:16px;color:#111}
+.pop .co{font-size:15px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.3);margin-bottom:10px}
+.hero .links{display:flex;flex-wrap:wrap;gap:4px 14px}
+.side h3{font-size:28px;margin-bottom:14px}
+.proj{padding:14px 0;border-top:1px solid #3a3a36}
+.proj b{font-size:18px}.proj p{margin:4px 0 0;color:#c9c6bc;font-size:16px}
+.bozo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:start}
+.bozo img{width:120px;height:150px;object-fit:cover}
+.sidea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+blockquote{margin:0;font-family:Fraunces,serif;font-weight:500;font-size:clamp(21px,2.3vw,27px);line-height:1.25}
+blockquote cite{display:block;font:15px "Instrument Sans",sans-serif;color:var(--mute);margin-top:8px;font-style:normal}
+.quotes{display:grid;gap:26px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px}
+.strip button{flex:none;scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in}
+button[data-k]{position:relative}
+.strip img{height:clamp(170px,26vw,300px);width:auto;border-radius:2px}
+.strip.sm img{height:clamp(130px,17vw,190px)}
+.arrows{display:flex;gap:8px;margin-top:6px}
+.arrows button:disabled{opacity:.3;cursor:default}
+.arrows button,.lb button{width:44px;height:44px;border:2px solid currentColor;background:transparent;color:inherit;border-radius:50%;font-size:20px;cursor:pointer}
+
+.trav{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:start}
+.globe{position:relative}
+#globe{width:100%;aspect-ratio:1;display:block;cursor:grab;touch-action:none}
+#globe:active{cursor:grabbing}
+.land{fill:var(--yi)}.sea{fill:light-dark(#ffd84d,#1d1a0d)}.grat{fill:none;stroke:var(--yi);stroke-opacity:.12}
+.dot{fill:var(--r);stroke:var(--y);stroke-width:1.5}.dot.on{fill:var(--yi);r:8}
+.views{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.views button{font:600 15px "Instrument Sans",sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--yi);color:var(--y)}
+.tip{position:absolute;pointer-events:none;background:var(--yi);color:var(--y);font-size:14px;font-weight:600;padding:4px 9px;border-radius:3px;transform:translate(-50%,-140%);white-space:nowrap}
+.flag{display:inline-block;width:20px;height:15px;object-fit:cover;vertical-align:-1px;margin-right:7px;border:1px solid rgba(0,0,0,.25);border-radius:2px}
+.wall{columns:4 240px;column-gap:12px;margin-top:32px}
+.wall button{display:block;width:100%;border:0;padding:0;margin:0 0 12px;background:none;cursor:zoom-in;break-inside:avoid;text-align:left;color:inherit}
+.wall figure{break-inside:avoid;margin:0 0 12px!important}.wall figure button{margin:0}
+.wall figcaption{font-size:13px;color:#a8a59c;padding:5px 1px 0}
+
+ol.tracks{list-style:none;margin:36px 0 0;padding:0;border-top:2px solid var(--line)}
+.t{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:4px 18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.t .n{font-family:Fraunces,serif;font-weight:900;font-size:28px;color:var(--r);line-height:1}
+.t h3{font-size:clamp(24px,3vw,36px);font-weight:800;white-space:pre-line}
+.t .meta{font-size:15px;color:var(--mute);margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.t .strip{grid-column:2;margin-top:14px}
+.t .song a{color:var(--pi)}
+
+.bozo img[src*="proj/"]{height:120px}
+.tags{font-size:14px!important;margin-top:6px!important}
+.yt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:30px}
+.yt h4{font:900 22px/1.1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1;margin:0 0 10px}
+.ytl{margin:0;padding:0;list-style:none}.ytl li{padding:10px 0;border-top:1px solid currentColor;font-size:16px;line-height:1.4}
+.era{list-style:none;margin:0;padding:0}.era li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:7px 0;border-top:1px solid currentColor;font-size:16px}
+.era span{font-weight:700}.small{font-size:14px;opacity:.8;margin-top:12px}
+.stats.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px}
+p .flag,dd .flag,b .flag,li .flag{margin:0 1px 0 3px}
+.av{display:inline-block;width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin:0 5px 0 2px;filter:grayscale(1) contrast(1.1);border:1.5px solid currentColor}
+.av.big{display:block;width:64px;height:64px;margin:0 0 8px}
+.av.ini{display:inline-grid;place-items:center;font:700 10px/1 "Instrument Sans",sans-serif;text-transform:uppercase;background:var(--yi);color:var(--y)}
+.av.big.ini{display:grid;font-size:20px}
+a:hover .av,.av:hover{filter:none}
+
+/* Side B: a pinned sideways filmstrip; photos sit in a grid, never stacked */
+.sideb{padding-bottom:0;padding-inline:0}
+.sideb>.in{padding-inline:max(5vw,16px)}
+.pinwrap{position:relative;height:calc(100vh - 62px);height:calc(100svh - 62px);overflow:hidden;display:flex;align-items:center}
+.track{display:flex;align-items:flex-start;gap:28px;padding:0 6vw;will-change:transform}
+.pnl{flex:0 0 auto;display:flex;flex-direction:column;gap:14px;min-width:260px}
+/* the main photo keeps its own shape (never cropped); extra photos are small square thumbs centred on faces */
+.ph{--h:min(58vh,600px);display:flex;gap:6px;height:var(--h);--p:1}
+.ph button{position:relative;padding:0;border:0;background:#222;cursor:zoom-in;overflow:hidden;min-height:0;flex:0 0 auto}
+.ph img{display:block;clip-path:inset(calc((1 - var(--p)) * 100%) 0 0 0);transform:scale(calc(1 + (1 - var(--p)) * .25));transition:filter .3s}
+.ph button:hover img{filter:brightness(1.12)}
+.ph .main{height:100%}
+.ph .main img{height:100%;width:auto;max-width:min(62vw,820px);object-fit:cover}
+/* two or three square thumbs that exactly fill the photo height */
+.ph .thumbs{display:grid;gap:6px;height:100%;flex:0 0 auto}
+.ph .thumbs.k2{grid-template-rows:repeat(2,1fr);width:calc((var(--h) - 6px) / 2)}
+.ph .thumbs.k3{grid-template-rows:repeat(3,1fr);width:calc((var(--h) - 12px) / 3)}
+.ph .thumbs button{width:100%;height:100%}
+.ph .thumbs img{width:100%;height:100%;object-fit:cover}
+.ph .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,13,13,.62);color:#f1efe8;font:800 24px Fraunces,serif;pointer-events:none}
+.pt{width:0;min-width:100%}
+.novis{width:min(60%,240px);aspect-ratio:1}
+.pt .n{font:900 34px/1 Fraunces,serif;color:var(--r);display:block;margin-bottom:6px}
+.pt h3{font-size:clamp(19px,1.6vw,24px);font-weight:800;white-space:pre-line;color:#f1efe8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pt .gl{display:block;font-style:italic;color:#c9c6bc;margin-top:6px;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pt .meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:14px;color:#a8a59c}
+.pt .song{display:inline-flex;align-items:center;gap:6px}
+.eq{display:inline-block;width:20px;height:20px;flex:0 0 auto}
+.prog{position:absolute;left:6vw;right:6vw;bottom:18px;height:2px;background:rgba(241,239,232,.2)}
+.prog span{display:block;height:100%;width:0;background:var(--y,#f5c400)}
+/* travel: icon chips */
+.ic{width:48px;height:48px;object-fit:contain}
+.tip{display:flex;align-items:center;gap:6px}.tip img{width:36px;height:36px}
+/* wrapped: one sideways row of years */
+#arc.arc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,calc((100% - 3px) / 4.4));grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.yr li{overflow-wrap:anywhere}
+.yr{scroll-snap-align:start}
+.wh{display:flex;align-items:center;gap:14px}.spin{flex:0 0 auto;width:clamp(48px,5vw,72px);height:clamp(48px,5vw,72px)}
+.cue{width:56px;height:56px;margin-top:18px}
+.snap{transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+#scrap{perspective:900px}
+@media(max-width:860px){
+ .pinwrap{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 0 60px}
+ .track{padding:0 6vw}
+ .pnl{scroll-snap-align:center}
+ .ph{--h:52vh}
+ .ph .main img{max-width:64vw}
+ #arc.arc{grid-auto-columns:78vw}
+}
+@media(prefers-reduced-motion:reduce){.pinwrap{height:auto;overflow-x:auto;padding:20px 0 60px}.snap,#scrap button{transition:none}}
+
+/* travel: region tabs and one region card beside the globe; nothing scrolls inside, nothing hijacks the wheel */
+.trav{align-items:start}
+.tpanel{display:flex;flex-direction:column;gap:16px}
+.regions{display:flex;flex-wrap:wrap;gap:6px}
+.regions button{display:inline-flex;align-items:center;gap:5px;font:600 13px "Instrument Sans",sans-serif;color:inherit;background:none;border:1.5px solid currentColor;border-radius:999px;padding:5px 10px;min-height:34px;cursor:pointer}
+.regions button[aria-selected=true]{background:var(--yi);color:var(--y)}
+.regions button:hover{background:color-mix(in srgb,var(--yi) 14%,transparent)}
+.regions button:focus-visible,.rcard button:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.regions .flag,.rcard .flag{width:18px;height:13px}
+.rcard{border:2px solid currentColor;padding:16px 18px 18px}
+.rcard header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rcard h3{font:900 clamp(22px,2.2vw,30px)/1.1 Fraunces,serif;margin:0;flex:1;display:flex;align-items:center;gap:10px}
+.rcard header small{font-size:13px;opacity:.75;white-space:nowrap}
+.rcard header button{width:38px;height:38px;border-radius:50%;border:2px solid currentColor;background:none;color:inherit;font-size:17px;cursor:pointer;flex:0 0 auto}
+.rcard ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.rcard li button{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 8px;border:0;border-radius:12px;background:none;color:inherit;font:600 13px/1.2 "Instrument Sans",sans-serif;text-align:center;cursor:default;transition:background .2s,transform .2s}
+.rcard li button:hover,.rcard li button.on{background:color-mix(in srgb,var(--yi) 10%,transparent);transform:translateY(-3px)}
+.rcard .ic{width:60px;height:60px;object-fit:contain}
+.dot{transition:opacity .3s}
+.dot.dim{opacity:.22}
+.dot.sel{r:6.5}
+#globe{touch-action:pan-y;cursor:grab}
+
+/* Wrapped: a crate of sleeves; one record plays at a time */
+.crate{display:flex;gap:14px;margin-top:26px;overflow-x:auto;padding:4px 4px 16px;scrollbar-width:thin}
+.sleeve{flex:0 0 clamp(120px,12.5vw,158px);position:relative;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
+.sleeve .cv{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--yi);box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sleeve .cv img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);transition:filter .35s}
+.sleeve .cv .ini{display:grid;place-items:center;height:100%;font:900 40px Fraunces,serif;color:var(--y)}
+.sleeve .cv b{position:absolute;left:8px;bottom:4px;font:900 clamp(26px,2.6vw,36px)/1 Fraunces,serif;color:#f5c400;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.sleeve .an{display:block;font-weight:700;font-size:14px;margin-top:8px;line-height:1.2}
+.sleeve:hover .cv,.sleeve[aria-selected=true] .cv{transform:translateY(-8px) rotate(-2deg)}
+.sleeve[aria-selected=true] .cv img,.sleeve:hover .cv img{filter:none}
+.sleeve[aria-selected=true] .cv{outline:3px solid var(--r);outline-offset:3px}
+.np{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:14px;padding:22px;border:2px solid currentColor}
+.np .rec{width:clamp(110px,13vw,170px);aspect-ratio:1}
+.np h3{font:900 clamp(26px,3vw,40px)/1.05 Fraunces,serif;margin:0}
+.np .by{font-size:14px;margin:6px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.np ol{columns:2 220px;column-gap:28px;margin:0;padding-left:22px;font-size:15px}
+.np li{break-inside:avoid;margin-bottom:5px;line-height:1.3}
+.np li span{opacity:.7;font-size:13px}
+.np .pl{display:inline-block;margin-top:10px;font-weight:700}
+/* YouTube: tiles, cards and a sideways timeline */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.cards3>div{border:2px solid currentColor;padding:14px 16px}
+.cards3 b{display:block;font:900 22px Fraunces,serif;margin-bottom:4px}
+.cards3 span{font-size:14px}
+.tlh{margin:28px 0 10px;font:800 18px Fraunces,serif}
+.tl{display:flex;list-style:none;padding:0;margin:0 0 8px;overflow-x:auto;background:linear-gradient(currentColor,currentColor) 0 7px/100% 2px no-repeat;scrollbar-width:thin}
+.tl li{flex:1 0 120px;position:relative;padding:22px 10px 6px 0;font-size:14px;line-height:1.3}
+.tl li::before{content:"";position:absolute;top:2px;left:0;width:12px;height:12px;border-radius:50%;background:var(--r)}
+.tl b{display:block;font:900 20px Fraunces,serif}
+@media(max-width:860px){.np{grid-template-columns:minmax(0,1fr)}.np .rec{width:96px}.cards3{grid-template-columns:minmax(0,1fr)}}
+/* living background (bg.js) sits over section colours and under all content */
+#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;mix-blend-mode:difference}
+.band>.in,.pinwrap{position:relative;z-index:1}
+.also{font-size:clamp(26px,3vw,36px);margin-top:48px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid currentColor;margin-top:16px}
+.stats div{padding:14px 16px 6px 0}
+.stats b{display:block;font:900 clamp(30px,3.4vw,44px)/1 Fraunces,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+.stats span{display:block;font-size:15px;margin-top:8px;line-height:1.35}
+.arc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid currentColor;margin-top:34px}
+.yr{padding:16px 14px 6px 0}
+.yr+.yr{border-left:1px solid currentColor;padding-left:14px}
+.yr .big{font-family:Fraunces,serif;font-weight:900;font-size:clamp(30px,3.4vw,44px);line-height:1}
+.yr .who{font-weight:700;font-size:18px;margin-top:10px;line-height:1.2}
+.yr .who small{display:block;font-weight:400;font-size:14px;opacity:.75;margin-top:3px}
+.yr ol{margin:14px 0 0;padding-left:1.4em;font-size:15px;line-height:1.35}
+.yr li{margin-bottom:6px;overflow-wrap:anywhere}
+.yr li span{opacity:.7}
+.yr .pl{display:inline-block;margin:10px 0;font-weight:700;font-size:15px}
+.note{font-size:14px;opacity:.8;margin-top:22px;max-width:52em}
+
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:28px}
+footer h3{font-size:22px;margin-bottom:6px}
+footer p{margin:0;color:#c9c6bc}
+footer .last{margin-top:48px;font-size:14px;color:#8b887f}
+
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:96vh;color:#fff}
+dialog.lb::backdrop{background:rgba(8,8,8,.92)}
+.lb figure{margin:0;display:grid;gap:10px;justify-items:center}
+.lb img{max-height:80vh;width:auto;max-width:100%}
+.lb figcaption{font-size:15px;text-align:center;max-width:46em}
+.lb .bar{display:flex;gap:10px;justify-content:center}
+
+@media(max-width:860px){
+ .work,.trav,.yt{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jobs li{grid-template-columns:40px minmax(0,1fr)}
+ .jobs .when{grid-column:1/-1}
+ .hero,.sidea{grid-template-columns:minmax(0,1fr)}
+ .snap{rotate:1deg;max-width:360px}
+ .t{grid-template-columns:minmax(0,1fr)}.t .strip{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>chaitgpt5</b><a href="#work">Work</a><a href="#side-a">Side A</a><a href="#side-b">Side B</a><a href="#travel">Travel</a><a href="#wrapped">Wrapped</a><a href="#elsewhere">Elsewhere</a></div></nav>
+
+<header class="band y"><div class="in hero">
+ <div>
+  <h1 class="name"><span class="hi" lang="hi">चैतन्य शर्मा</span><span class="en">Chaitanya Sharma</span></h1>
+  <p class="lede">Founder of something still in stealth. Before that, product at TestMu AI, Policybazaar and Sprinklr, plus a research stint on when AI judges should be trusted. Thinks about consciousness, posts about gol gappe (crisp puris filled with spiced water, Delhi's favourite street snack). Peaked in kindergarten in Oklahoma and has managed the decline with a straight face ever since.</p>
+  <dl>
+   <dt>Bio</dt><dd>Consciousness.</dd>
+   <dt>Name</dt><dd><span class="hi" lang="hi">चैतन्य</span> is Sanskrit for consciousness, so the bio above was assigned at birth. <span class="hi" lang="hi">शर्मा</span> comes from <i>śarman</i>: joy, shelter, protection.</dd>
+   <dt>Now</dt><dd>Founder, stealth startup. Too fragile for agile.</dd>
+   <dt>Grew up</dt><dd>Ohio, then Ardmore, Oklahoma <img class="flag" src="flags/us.svg" alt="" width="20" height="15">, then Delhi <img class="flag" src="flags/in.svg" alt="" width="20" height="15"></dd>
+   <dt>College</dt><dd>Delhi Technological University. Midsem pass karvado bas ek baar <span class="gl">(just get me through the midsems, this once)</span>.</dd>
+   <dt>Find me</dt><dd class="links"><a href="https://www.instagram.com/chaitgpt5/">Instagram</a> <a href="https://www.youtube.com/@ChaitGPTisLove">YouTube</a> <a href="https://substack.com/@chaitanyawrites">Substack</a> <a href="https://www.linkedin.com/in/chaitshar/">LinkedIn</a> <a href="https://github.com/chaitshar">GitHub</a></dd>
+   <dt>This site</dt><dd>34 posts, 132 photos, 700 Wrapped songs</dd>
+  </dl>
+  <div class="cue" id="cue" aria-hidden="true"></div>
+ </div>
+ <figure class="snap round" style="margin:0"><img src="img/hero.jpg" alt="Chaitanya in a black henley and a camo backpack, in front of a staircase covered in plants" width="800" height="800"></figure>
+</div></header>
+
+<section class="band k" id="work"><div class="in">
+ <h2 class="dual"><span class="hi" lang="hi" aria-hidden="true">काम<i class="tr" lang="en">kaam, work</i></span><span class="en">Work, roughly in reverse</span></h2>
+ <p class="sub">Product, a bit of research, and one meme account that did better than all of it.</p>
+ <div class="work">
+  <div>
+  <ol class="jobs">
+   <li><span class="when">Nov 2026 to now</span><img class="logo" src="logos/stealth.png" alt="" width="40" height="40"><div><b>Founder <span>· Stealth startup</span></b> <button type="button" class="i" popovertarget="j0" aria-label="More about Founder at Stealth startup">i</button><p>Can't say yet. That is the whole point of stealth.</p><div class="pop" id="j0" popover><b>Founder, Stealth startup</b><p class="co">A company still in stealth. Small team, early days, nothing public yet.</p><p>Started in November 2026 after the TestMu AI stint. Details once it stops being stealth.</p></div></div></li>
+   <li><span class="when">May to Nov 2026</span><img class="logo" src="logos/testmu.png" alt="" width="40" height="40"><div><b>AI Product Manager <span>· <a href="https://testmuai.com/">TestMu AI</a></span></b> <button type="button" class="i" popovertarget="j1" aria-label="More about AI Product Manager at TestMu AI">i</button><p>Computer vision, multimodal models and MCP tools for the software lifecycle. Worked on <a href="https://www.testmuai.com/smart-ui/">SmartUI</a>, visual testing, and the <a href="https://www.testmuai.com/mcp/">TestMu AI MCP server</a>.</p><div class="pop" id="j1" popover><b>AI Product Manager, TestMu AI</b><p class="co">Formerly LambdaTest, now the world's first full-stack agentic AI quality engineering platform, by its own description. AI testing agents, 10,000+ real devices and 3,000+ browser and OS combinations. Headquartered in San Francisco.</p><p>Product for AI testing tools: accessibility guidelines compliance, visual regression testing, and hybrid RAG with MCP tools wired into the development lifecycle.</p></div></div></li>
+   <li><span class="when">Apr to Jun 2026</span><img class="logo" src="logos/lossfunk.png" alt="" width="40" height="40"><div><b>AI Researcher <span>· <a href="http://lossfunk.com">Lossfunk</a></span></b> <button type="button" class="i" popovertarget="j2" aria-label="More about AI Researcher at Lossfunk">i</button><p>Residency batch 8, Bangalore. When should a multi-agent system trust its own judge?</p><div class="pop" id="j2" popover><b>AI Researcher, Lossfunk</b><p class="co">An independent AI research lab in Bengaluru, "a lab for accelerating knowledge": deeply curious people taking on big questions with AI. Researchers join in residency batches.</p><p>Borrowed the target-absent lineup from eyewitness research: pools of answers where every candidate was wrong, or exactly one was right. On hard maths, claude-haiku-5-5 picked a wrong answer in 62.5% of all-wrong pools when shown them together, against 30.4% checking one at a time. Checking each candidate first removed the effect at about three times the calls. Kept going independently through November.</p></div></div></li>
+   <li><span class="when">Mar to May 2026</span><img class="logo" src="logos/poweriq.png" alt="" width="40" height="40"><div><b>Founding GTM <span>· <a href="https://poweriq.energy/">PowerIQ</a></span></b> <button type="button" class="i" popovertarget="j3" aria-label="More about Founding GTM at PowerIQ">i</button><p>Sales and distribution for electricity intelligence for industrial sites.</p><div class="pop" id="j3" popover><b>Founding GTM, PowerIQ</b><p class="co">A venture-backed energy tech startup (backed by ajvc) whose gateway audits a factory's electricity every minute. Live in cold storages, rice mills, textile, forging and aluminium units across four states.</p><p>Owned the ICP, the sales playbook and new revenue lines. Four logistics clients across Haryana and Maharashtra with IoT sensors in 100+ cold rooms, watching every compressor to cut energy costs about 30%. Built electricity bill parsing (unused sanctioned demand, power factor penalties, time-of-day exposure) as the free hook, and modelled when switching to direct renewable supply pays off.</p></div></div></li>
+   <li><span class="when">Apr to Oct 2025</span><img class="logo" src="logos/policybazaar.png" alt="" width="40" height="40"><div><b>Associate Product Manager <span>· <a href="http://www.policybazaar.com">Policybazaar</a></span></b> <button type="button" class="i" popovertarget="j4" aria-label="More about Associate Product Manager at Policybazaar">i</button><p>Loans, cards and insurance inside <a href="https://benefit.bh/media-centre/news-and-press-releases/BENEFIT-collaborates-with-Zphin-and-Atyaf-to-Launch-Innovative-Consumer-Lending-and-Insurance-Marketplace-in-Bahrain">BenefitPay</a>, Bahrain's main payments app <img class="flag" src="flags/bh.svg" alt="" width="20" height="15">.</p><div class="pop" id="j4" popover><b>Associate Product Manager, Policybazaar</b><p class="co">One of India's leading online insurance platforms and the flagship of publicly listed PB Fintech, which also runs Paisabazaar and Policybazaar.ae. 10,000+ employees, founded 2008.</p><p>Remote, for PB Fintech and The Benefit Company. Built the first feature in Bahrain to compare and apply for loans, credit cards and insurance in one place, inside an app with about 95% market share. Brought banks and fintechs onto it, built credit checks on bureau data with personalised offers, and took the loan journey fully digital: approvals 80% faster.</p></div></div></li>
+   <li><span class="when">Jun 2023 to Apr 2025</span><img class="logo" src="logos/sprinklr.png" alt="" width="40" height="40"><div><b>Product Analyst, then Senior <span>· <a href="https://www.sprinklr.com/">Sprinklr</a></span></b> <button type="button" class="i" popovertarget="j5" aria-label="More about Product Analyst, then Senior at Sprinklr">i</button><p>135+ features for <a href="https://www.sprinklr.com/products/customer-service/community-management/">Sprinklr Community</a>, its no-code community and forum software.</p><div class="pop" id="j5" popover><b>Product Analyst, then Senior, Sprinklr</b><p class="co">The AI-native platform for unified customer experience management, listed on the NYSE. More than 1,600 enterprises rely on it, including Microsoft, P&amp;G, Samsung and 59% of the Fortune 100.</p><p>Smarter spam blocking (profanity filters, safe link checks, image metadata), 99% of support case tracking automated, and case routing that cut manual triage by 90%. Planned sprints and worked with clients like Dell, Deutsche Telekom, IMDb, Kia and Samsung. Got a 10/10 client score moving AT&amp;T's data into the DirecTV community.</p></div></div></li>
+   <li><span class="when">2021 to 2023</span><img class="logo" src="logos/180dc.png" alt="" width="40" height="40"><div><b>Consultant to Marketing Director <span>· <a href="https://180dc.org/branches/DTU">180 Degrees Consulting DTU</a></span></b> <button type="button" class="i" popovertarget="j6" aria-label="More about Consultant to Marketing Director at 180 Degrees Consulting DTU">i</button><p>Student consulting for social impact organisations.</p><div class="pop" id="j6" popover><b>Consultant to Marketing Director, 180 Degrees Consulting DTU</b><p class="co">The DTU branch of the world's largest university-based consultancy, with 10,000+ selected volunteer consultants worldwide. Named Best Branch Asia-Pacific 2021.</p><p>Consultant, then project lead, then marketing director. Edited the DTU Casebook (50+ cases, 563,000 impressions, 1,200+ downloads). Two international client engagements, including a B2B sales strategy for a sustainable clothing brand in Malaysia <img class="flag" src="flags/my.svg" alt="" width="20" height="15">. Three campaigns took the page from 500 to 1,200 followers. <a href="https://www.instagram.com/p/ClWWW4qJkvn/">The executive board introduction</a> tells it better.</p></div></div></li>
+   <li><span class="when">Jun to Aug 2022</span><img class="logo" src="logos/policybazaar.png" alt="" width="40" height="40"><div><b>NLP Intern <span>· <a href="http://www.policybazaar.com">Policybazaar</a></span></b> <button type="button" class="i" popovertarget="j7" aria-label="More about NLP Intern at Policybazaar">i</button><p>A spell checker for customer chat.</p><div class="pop" id="j7" popover><b>NLP Intern, Policybazaar</b><p class="co">Same company, earlier chapter: one of India's leading online insurance platforms, the flagship of PB Fintech.</p><p>Cleaned customer chat data and trained an n-gram language model to catch spelling errors, with an estimated 10% lift in chat model accuracy. Also read up on transformers for the chatbot.</p></div></div></li>
+   <li><span class="when">Mar to Jun 2022</span><img class="logo" src="logos/fms.png" alt="" width="40" height="40"><div><b>Intern <span>· <a href="http://fms.edu/">Faculty of Management Studies, Delhi</a></span></b> <button type="button" class="i" popovertarget="j8" aria-label="More about Intern at Faculty of Management Studies, Delhi">i</button><p>A market map of self-driving car hardware.</p><div class="pop" id="j8" popover><b>Intern, Faculty of Management Studies, Delhi</b><p class="co">Faculty of Management Studies, University of Delhi. Founded 1954, "the Red Building of Dreams", and for over half a century one of India's top business schools.</p><p>Mapped leaders, innovators and challengers in lidar, sensors, ECUs and cameras for driver assistance systems, and traced the supply chain bottlenecks COVID caused.</p></div></div></li>
+   <li><span class="when">Jun to Sep 2021</span><img class="logo" src="logos/cambridge.png" alt="" width="40" height="40"><div><b>AI Intern <span>· <a href="https://www.cam.ac.uk/">University of Cambridge</a> <img class="flag" src="flags/gb.svg" alt="" width="20" height="15"></span></b> <button type="button" class="i" popovertarget="j9" aria-label="More about AI Intern at University of Cambridge">i</button><p>Text mining on the <a href="https://github.com/petermr/CEVOpen">CEVOpen</a> project.</p><div class="pop" id="j9" popover><b>AI Intern, University of Cambridge</b><p class="co">One of the world's foremost research universities: 31 colleges and more than 150 departments, faculties and institutions.</p><p>With Professor Peter Murray-Rust and Dr Gitanjali Yadav: keyword extraction on phytochemistry papers, and a classifier that separates acknowledgement statements from the rest of a paper, comparing scikit-learn models.</p></div></div></li>
+  </ol>
+  <h3 class="edh">School and college</h3>
+  <ol class="jobs">
+   <li><span class="when">College</span><img class="logo" src="logos/dtu.png" alt="" width="40" height="40"><div><b>B.Tech, Engineering <span>· <a href="http://dtu.ac.in/">Delhi Technological University (formerly DCE)</a></span></b> <button type="button" class="i" popovertarget="e0" aria-label="More about Delhi Technological University">i</button><p>The mother of IIT Delhi. Perfect 10s in Machine Learning and Fundamentals of Management. Also 1,200 hours of CS:GO.</p><div class="pop" id="e0" popover><b>Delhi Technological University</b><p class="co">Delhi's first engineering college, founded in 1941 and one of the few in India set up before independence. Often called the mother of IIT Delhi: IIT Delhi began on DCE's Kashmere Gate campus in 1961, and DCE's textile technology department moved over whole to start it. Regarded as one of India's top 10 engineering colleges, alongside the first IITs. Alumni include Vinod Dham, "the father of the Pentium chip", and Paytm founder Vijay Shekhar Sharma.</p><p>Marketing director at 180 Degrees Consulting and author of its Casebook 3.0. Four podiums at startup and business plan competitions, including 3rd place as Team Par-e-shram at Techstars Startup Weekend. AI research with Cambridge and research with FMS on the side.</p></div></div></li>
+   <li><span class="when">School, 2006 to 2019</span><img class="logo" src="logos/mis.png" alt="" width="40" height="40"><div><b>CBSE, Computer Science <span>· <a href="http://themis.in/">The Mother's International School</a></span></b> <button type="button" class="i" popovertarget="e1" aria-label="More about The Mother's International School">i</button><p>School rank 1 in the National Science Olympiad, 2018. 94.5% in Class 12.</p><div class="pop" id="e1" popover><b>The Mother's International School, New Delhi</b><p class="co">Founded in 1956 by the Sri Aurobindo Education Society, on a shared campus with the New Delhi branch of the Sri Aurobindo Ashram. Outlook's 2001 school survey ranked it among India's top 10 schools and the best school in Delhi.</p><p>School rank 1 in the National Science Olympiad 2018, with several international ranks under 200 between 2012 and 2019. First prize in the western music solo competition, the school choir, and UNESCO delegate of Finland <img class="flag" src="flags/fi.svg" alt="" width="20" height="15"> at MISMUN 2016. Also 1,500+ hours of Fortnite, top 1% in the Middle East region.</p></div></div></li>
+   <li><span class="when">Kindergarten, 2006</span><span class="logo mono">WR</span><div><b>Class of 2006 <span>· Will Rogers, Ardmore, Oklahoma</span></b> <button type="button" class="i" popovertarget="e2" aria-label="More about kindergarten in Oklahoma">i</button><p>The academic peak. Covered in full under Side A.</p><div class="pop" id="e2" popover><b>Kindergarten, Ardmore, Oklahoma</b><p class="co">A public elementary school in Ardmore, a small city in south central Oklahoma.</p><p>Land runs, Dr. Seuss week, a pumpkin patch, a Santa who took written requests, and a cap and gown at the end of it. The scrapbook survived; see Side A.</p></div></div></li>
+  </ol>
+  </div>
+  <div class="side">
+   <h3>Side projects</h3>
+   <div class="proj bozo"><img src="img/bozo.jpg" alt="Bozo, a cream-coloured street dog, sitting and smiling at the camera" width="480" height="600" loading="lazy"><div><b><a href="https://www.instagram.com/bozomerabhai/">BozoMeraBhai</a></b><p>The name is Hindi for "Bozo is my brother". An Instagram meme account about Bozo, Zobo and Chinki, three street dogs outside the college PG. 150k+ impressions, 300 followers in its first week, and 50 people who said yes to merch. The t-shirt exists.</p></div></div>
+   <div class="proj bozo"><img src="img/proj/lineup.jpg" alt="A gavel hovering over a police lineup of five identical robots" width="480" height="480" loading="lazy"><div><b><a href="https://github.com/chaitshar/when-no-candidate-is-correct">Lineups Without a Culprit</a></b><p>Single-author preprint with a public archive. When every candidate answer is wrong, an AI judge still picks one far more often if it sees them all together: 62.5% against 30.4% one at a time, on hard maths.</p></div></div>
+   <div class="proj bozo"><img src="img/proj/pareshram.jpg" alt="A tiny rocket assembled on a workbench crowded with coffee cups, a bronze medal hanging from the lamp" width="480" height="480" loading="lazy"><div><b><a href="https://www.linkedin.com/feed/update/urn:li:share:6736298208143695872/">Team Par-e-shram, 3rd place</a></b><p>Built a startup in 54 hours at Techstars Startup Weekend, powered by Google for Startups and run by E-Cell DTU, October 2020. Third place, and one of four startup and business plan competition podiums.</p></div></div>
+   <div class="proj bozo"><img src="img/proj/hot100.jpg" alt="A vinyl record whose grooves become a chart line that drops off a cliff" width="480" height="480" loading="lazy"><div><b>Sixty-eight years of the Hot 100</b><p>NLP over every weekly Billboard Hot 100 chart from 1958 to 2026: 32,679 songs, with lyrics from the open LRCLIB archive. Lyric repetition peaked in 2014 and has fallen since, against the usual "pop keeps getting more repetitive" story. And songs fall off a cliff at week 20, which turns out to be Billboard's own recurrent rule. Aimed at a journal.</p><p class="tags">Built on <a href="https://github.com/tranxuanthang/lrclib">LRCLIB</a> and <a href="https://github.com/rfordatascience/tidytuesday/tree/master/data/2021/2021-09-14">TidyTuesday Billboard data</a></p></div></div>
+   <div class="proj bozo"><img src="img/proj/lessmore.jpg" alt="One calm robot solving a puzzle alone while a crowd of robots argues at a table behind it" width="480" height="480" loading="lazy"><div><b>Less is More</b><p>A compute-matched study of when multi-agent AI systems actually beat a single agent.</p></div></div>
+   <div class="proj bozo"><img src="img/proj/echoes.jpg" alt="A head in cutaway with a seahorse inside, surrounded by a school bus, a pumpkin, a cowboy hat and a snowman" width="480" height="480" loading="lazy"><div><b><a href="https://youtube.com/shorts/lcc9i_b9rYI">Echoes from an Indian's Hippocampus</a></b><p>A short film about the American years, made from the scrapbook below.</p></div></div>
+   <div class="proj bozo"><img src="img/proj/cars.jpg" alt="A sports car drawn as a cutaway blueprint with a microchip where the engine should be" width="480" height="480" loading="lazy"><div><b>Long reads on cars</b><p>Who really owns Porsche, generative design at Czinger (text to CAD, basically), and the chip shortage that stalled the auto industry.</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="side-a"><div class="in">
+ <div class="sidea">
+  <div>
+   <h2>Side A. America, 2002 to 2006</h2>
+   <p class="sub">Ohio first, then Ardmore, Oklahoma. Land runs, pumpkin patches, Curious George, and a Santa who took written requests. Graduated kindergarten, class of 2006. The scrapbook survived; these are phone scans of it, which is how archives work now.</p>
+   <p class="sub">There is also a short film about it: <a href="https://youtube.com/shorts/lcc9i_b9rYI">Echoes from an Indian's Hippocampus</a> (YouTube, 2:31).</p>
+  </div>
+  <div class="quotes">
+   <blockquote>“I want a Police Car, a frog house, a big big rocket.”<cite>Letter to Santa, age about five. Demands unmet.</cite></blockquote>
+   <blockquote>“I would make all the people happy by giving them dollars and money.”<cite>“If I Were President”, same era. Economic policy unchanged.</cite></blockquote>
+  </div>
+ </div>
+ <div class="strip" id="scrap" aria-label="Scrapbook pages"></div>
+ <div class="arrows"><button type="button" data-s="scrap" data-d="-1" aria-label="Previous pages">←</button><button type="button" data-s="scrap" data-d="1" aria-label="Next pages">→</button></div>
+</div></section>
+
+<section class="band k sideb" id="side-b">
+ <div class="in">
+  <h2 class="dual"><span class="hi" lang="hi" aria-hidden="true">तस्वीरें<i class="tr" lang="en">tasveerein, pictures</i></span><span class="en">Side B. One post at a time</span></h2>
+  <p class="sub">Every Instagram post since 2021, each with its caption and its song, like tracks on a record. Keep scrolling and the record turns. Tap a photo to open the whole post.</p>
+ </div>
+ <div class="pinwrap" id="pinwrap"><div class="track" id="track"></div><div class="prog" aria-hidden="true"><span id="progbar"></span></div></div>
+</section>
+
+<section class="band y" id="travel"><div class="in">
+ <h2 class="dual"><span class="hi" lang="hi" aria-hidden="true">सफ़र<i class="tr" lang="en">safar, journey</i></span><span class="en">Places, so far</span></h2>
+ <p class="sub">From Ardmore to Nusa Penida. Pick a region, or tap a dot on the globe. Drag the globe to spin it. <span id="tcount"></span></p>
+ <div class="trav">
+  <div class="globe"><div class="views" id="views"></div><svg id="globe" role="img" aria-label="Globe with a dot for each place visited"></svg><div class="tip" id="tip" hidden></div></div>
+  <div class="tpanel">
+   <div class="regions" id="regions" role="tablist" aria-label="Regions"></div>
+   <div class="rcard" id="rcard" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </div>
+</div></section>
+
+
+<section class="band y" id="wrapped"><div class="in">
+ <h2 class="wh"><span class="spin" id="spin" aria-hidden="true"></span>Seven years of Wrapped: from Cigarettes After Sex to Creed</h2>
+ <p class="sub">Lockdown dream pop, then sad trap, then post-grunge. Nobody intervened. Pull a record from the crate.</p>
+ <div class="crate" id="crate" role="tablist" aria-label="Wrapped years"></div>
+ <div class="np" id="np" role="tabpanel" aria-live="polite"></div>
+
+ <h3 class="also">The other screen</h3>
+ <p class="sub">YouTube, read from two years of watch history (14,524 videos, Nov 2024 to Nov 2026) and every like since 2013. Times are India time.</p>
+<div class="stats">
+  <div><b>39%</b><span>of watching starts between midnight and 5 AM. Peak hour: 1 AM, Sunday.</span></div>
+  <div><b>102 days</b><span>longest daily streak. Oct 2025: 2,009 videos. July 2026: 41.</span></div>
+  <div><b>30%</b><span>of watches come from my 702 subscriptions. The algorithm runs this house.</span></div>
+  <div><b>7,837</b><span>likes, starting with a Nerf war video on 23 Sep 2013.</span></div>
+ </div>
+ <div class="cards3">
+  <div><b>Comedy</b><span>A quarter of everything. Theo Von, Rogan clips, Akaash Singh, SubwayTakes.</span></div>
+  <div><b>Exit planning</b><span>116 "living in" videos: <img class="flag" src="flags/at.svg" alt="Austria" width="20" height="15"> <img class="flag" src="flags/de.svg" alt="Germany" width="20" height="15"> <img class="flag" src="flags/se.svg" alt="Sweden" width="20" height="15"></span></div>
+  <div><b>Self-belief</b><span>My own channel is my fourth most watched.</span></div>
+ </div>
+ <h4 class="tlh">Likes, by era</h4>
+ <ol class="tl">
+  <li><b>2013</b>Nerf wars</li>
+  <li><b>2016</b>NoCopyrightSounds</li>
+  <li><b>2017</b>The Sidemen</li>
+  <li><b>2018</b>Fortnite, PewDiePie, JEE lectures (briefly)</li>
+  <li><b>2020</b>MrBeast, David Dobrik</li>
+  <li><b>2021</b>Live PD, the gym</li>
+  <li><b>2023</b>Counter-Strike</li>
+  <li><b>2025</b>Stand-up after midnight</li>
+ </ol>
+ <div class="stats two">
+  <div><b>10 min → 1:34</b><span>median liked video, 2019 against 2026.</span></div>
+  <div><b>70% → 13%</b><span>rap's share of my liked songs, 2022 against 2026.</span></div>
+  <div><span class="who-img" id="weeknd"></span><b>2,341</b><span>Spotify likes, The Weeknd on top with 63.</span></div>
+ </div>
+</div></section>
+
+<footer class="band k" id="elsewhere"><div class="in">
+ <h2>Elsewhere</h2>
+ <div class="cols">
+  <div><h3><a href="https://www.instagram.com/chaitgpt5/">Instagram</a></h3><p>@chaitgpt5</p></div>
+  <div><h3><a href="https://www.youtube.com/@ChaitGPTisLove">YouTube</a></h3><p>Films, including the America one.</p></div>
+  <div><h3><a href="https://substack.com/@chaitanyawrites">Substack</a></h3><p>Longer writing, fewer emojis.</p></div>
+  <div><h3><a href="https://www.linkedin.com/in/chaitshar/">LinkedIn</a></h3><p>The version of all this with no clown photos.</p></div>
+  <div><h3><a href="https://github.com/chaitshar">GitHub</a></h3><p>Code and the public archive for the preprint.</p></div>
+ </div>
+ <p class="last">Made in Delhi. Yeh ladka life mein bohot peeche jaane vala hai <span class="gl">(this boy is going to fall very far behind in life)</span>.</p>
+</div></footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer"><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption>
+ <div class="bar"><button type="button" id="lbp" aria-label="Previous photo">←</button><button type="button" id="lbx" aria-label="Close">×</button><button type="button" id="lbn" aria-label="Next photo">→</button></div></figure></dialog>
+
+<script src="data.js?v=1212c"></script>
+<script src="wrapped.js?v=1212c"></script>
+<script src="travel.js?v=1212c"></script>
+<script src="artists.js?v=1212c"></script>
+<script src="focus.js?v=1212c"></script>
+<script src="bg.js?v=1212c" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+{
+const P = window.POSTS || [], W = window.WRAPPED || [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean = s => s.replace(/#\S+/g, '').replace(/[ \t]+\n/g, '\n').trim();
+const byCode = Object.fromEntries(P.map(p => [p.code, p]));
+const slide = k => byCode[k.slice(0,11)]?.slides.find(s => s[0] === k);
+const label = p => p.loc || '';
+
+const FOC = window.FOCUS || {};
+const shot = (s, p, alt) => `<button type="button" data-k="${esc(s[0])}"><img loading="lazy" src="img/${esc(s[0])}.jpg" style="object-position:${(FOC[s[0]] || [50, 30]).join('% ')}%" width="${s[1]}" height="${s[2]}" alt="${esc(alt || clean(p.cap).split('\n')[0] || label(p))}"></button>`;
+
+// Side A: the Oklahoma and Ohio scrapbook posts, skipping the present-day mirror selfie at the end
+const SCRAP = ['DRVPKZcE1iT','CroCZ74tjYx','CgRd4xutYi8','CQQg75Tp9ln'];
+document.getElementById('scrap').innerHTML = SCRAP.flatMap(c => byCode[c] ? byCode[c].slides.filter(s => s[0] !== 'DRVPKZcE1iT_19').map(s => shot(s, byCode[c], 'Scrapbook page')) : []).join('');
+
+
+
+// English glosses for the Hindi and Hinglish captions, for readers outside India
+const GLOSS = {
+ CQDgKOzJnYx: 'Doesn\'t matter, dude.',
+ CgRd4xutYi8: 'Badmosi: mischief, vintage 2006.',
+ ChC4SBHNugi: 'The essence of my life, in three pictures.',
+ CiHkAYsNu9N: 'Hello friends, my name is Technical Guruji (the opening line of a famous Indian tech YouTuber).',
+ CikXPUqNjmw: 'Just get me through the midsems this once, next semester I\'ll smash it, promise.',
+ CjV_zkBNqiL: 'An eight-rupee Pepsi / your brother is sexy (a rhyme that went viral in India).',
+ Cmb_6Hlt8q0: 'The boys, after preaching Noam Chomsky on postmodernism and structuralism. Kaliyug (the age of darkness) is here, friends.',
+ CnPa2X0NkLE: '"This is a very dangerous situation." The breeze of nature. The 27 lunar mansions. Udaipur is really something else.',
+ CouIidEJnJI: 'Shah Rukh Khan\'s DDLJ times Gabbar\'s Sholay: two of Bollywood\'s biggest classics.',
+ C37uvLcte5G: 'A pun on khush (happy) and khudkushi that only works in Hindi.',
+ C76qd6aN8N_: 'My dream is to grow up and work in mid-level management.',
+ DHghmq2N8qW: 'Don\'t teach fire to a little sun.',
+ DKCEnfctZz8: 'Maybe I should have studied for the JEE (India\'s engineering entrance exam).',
+ Dcoq2tbDfy9: 'This boy is going to fall very far behind in life.',
+ DgLb3aPkxWe: 'Why do you eat gol gappe, pani puri, in secret?',
+ Dgrrd7Ev3Ez: 'Terima kasih is Indonesian for thank you.',
+};
+const sp = q => 'https://open.spotify.com/search/' + encodeURIComponent(q);
+// Side B: one panel per post (the scrapbook posts live in Side A).
+// posts with no photo of me (memes, scenery-only reels) stay out of the strip
+const SIDEB = P.filter(p => !SCRAP.includes(p.code) && p.slides.length);
+document.getElementById('track').innerHTML = SIDEB.map((p, i) => {
+ const cap = clean(p.cap) || 'Untitled';
+ const song = p.song ? `<span class="song"><span class="eq" aria-hidden="true"></span><a href="${sp(p.song + ' ' + p.artist)}">${esc(p.song)}</a>, ${esc(p.artist)}</span>` : '';
+ const n = p.slides.length, [first, ...rest] = p.slides;
+ // up to three thumbs beside the main photo; any beyond that stay reachable in the lightbox through hidden buttons
+ const thumbs = rest.slice(0, 3).map((s, j) => { const b = shot(s, p); return j === 2 && rest.length > 3 ? b.replace('</button>', `<span class="more">+${rest.length - 2}</span></button>`) : b; }).join('')
+  + rest.slice(3).map(s => shot(s, p).replace('<button type="button"', '<button type="button" hidden')).join('');
+ const main = s => shot(s, p).replace('<button type="button"', '<button type="button" class="main"');
+ // a lone second photo is shown whole too, rather than as one oversized thumb
+ const grid = main(first) + (rest.length === 1 ? main(rest[0]) : rest.length ? `<div class="thumbs k${Math.min(rest.length, 3)}">${thumbs}</div>` : '');
+ return `<article class="pnl"><div class="ph">${grid}</div><div class="pt"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(cap)}</h3>${GLOSS[p.code] ? `<span class="gl">${esc(GLOSS[p.code])}</span>` : ''}<div class="meta">${p.loc ? `<span>${esc(p.loc)}</span>` : ''}${song}</div></div></article>`;
+}).join('');
+
+const AR = window.ARTISTS || {};
+const av = (n, big) => AR[n] ? `<img class="av${big ? ' big' : ''}" src="${esc(AR[n].img)}" alt="" width="64" height="64" loading="lazy" title="${esc(n)}, photo by ${esc(AR[n].by)}, ${esc(AR[n].lic)}">` : `<span class="av${big ? ' big' : ''} ini" aria-hidden="true">${esc(n.slice(0,2))}</span>`;
+const wk = document.getElementById('weeknd'); if (wk) wk.outerHTML = av('The Weeknd', 'big');
+const tr = id => 'https://open.spotify.com/track/' + encodeURIComponent(id);
+const cover = n => AR[n] ? `<img src="${esc(AR[n].img)}" alt="" loading="lazy" title="${esc(n)}, photo by ${esc(AR[n].by)}, ${esc(AR[n].lic)}">` : `<span class="ini" aria-hidden="true">${esc(n.slice(0, 2))}</span>`;
+const crate = document.getElementById('crate'), np = document.getElementById('np');
+crate.innerHTML = W.map((w, i) => `<button type="button" class="sleeve" role="tab" data-i="${i}" aria-selected="false"><span class="cv">${cover(w.art[0][0])}<b>${w.y}</b></span><span class="an">${esc(w.art[0][0])}</span></button>`).join('');
+np.innerHTML = '<div class="rec" id="rec" aria-hidden="true"></div><div id="npb"></div>';
+const pick = i => { const w = W[i];
+ crate.querySelectorAll('.sleeve').forEach(b => b.setAttribute('aria-selected', b.dataset.i == i));
+ document.getElementById('npb').innerHTML = `<h3>${w.y}: ${esc(w.art[0][0])}</h3><div class="by">${w.art[0][1]} of the top 100, then ${w.art.slice(1, 3).map(a => av(a[0]) + esc(a[0])).join(' and ')}</div>
+  <ol>${w.top.map(t => `<li><a href="${tr(t[2])}">${esc(t[0])}</a> <span>${esc(t[1])}</span></li>`).join('')}</ol>
+  <a class="pl" href="https://open.spotify.com/playlist/${esc(w.pl)}">All 100 on Spotify →</a>`;
+ if (window.gsap) gsap.fromTo('#npb', {opacity: 0, x: 24}, {opacity: 1, x: 0, duration: .45, ease: 'power2.out'}); };
+crate.addEventListener('click', e => { const b = e.target.closest('.sleeve'); if (b) pick(+b.dataset.i); });
+pick(W.length - 1);
+
+// Lightbox over every photo button, in page order
+const lb = document.getElementById('lb'), lbi = document.getElementById('lbi'), lbc = document.getElementById('lbc');
+let list = [], at = 0;
+const show = i => { at = (i + list.length) % list.length; const b = list[at], k = b.dataset.k, p = byCode[k.slice(0,11)];
+ lbi.src = 'img/' + k + '.jpg'; lbi.alt = b.querySelector('img').alt;
+ lbc.textContent = [clean(p.cap).split('\n')[0], GLOSS[p.code], label(p)].filter(Boolean).join('  ·  '); };
+document.addEventListener('click', e => {
+ const b = e.target.closest('button[data-k]'); if (b) { list = [...document.querySelectorAll('button[data-k]')]; show(list.indexOf(b)); lb.showModal(); return; }
+ const a = e.target.closest('button[data-s]'); if (a) page(document.getElementById(a.dataset.s), +a.dataset.d);
+});
+// remembers the page it is heading to, so quick repeated presses keep stepping instead of restarting from mid-scroll
+function page(s, d) {
+ const kids = [...s.children], base = s.offsetLeft, max = s.scrollWidth - s.clientWidth;
+ if (s._to == null) { const x = s.scrollLeft; s._to = kids.findIndex(k => k.offsetLeft - base >= x - 4); if (s._to < 0) s._to = kids.length - 1; }
+ s._to = Math.max(0, Math.min(kids.length - 1, s._to + d));
+ while (s._to > 0 && kids[s._to].offsetLeft - base - max > kids[s._to].offsetWidth) s._to--;  // past the end nothing moves
+ s.scrollTo({left: Math.min(max, kids[s._to].offsetLeft - base), behavior: 'smooth'});
+ clearTimeout(s._t); s._t = setTimeout(() => s._to = null, 700);
+}
+const sync = s => { const bs = document.querySelectorAll(`button[data-s="${s.id}"]`); bs[0].disabled = s.scrollLeft < 4; bs[1].disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 4; };
+document.querySelectorAll('.strip[id]').forEach(s => { if (!document.querySelector(`button[data-s="${s.id}"]`)) return; s.tabIndex = 0; sync(s);
+ s.addEventListener('scroll', () => sync(s), {passive: true});
+ s.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); page(s, e.key === 'ArrowLeft' ? -1 : 1); } }); });
+document.getElementById('lbp').onclick = () => show(at - 1);
+document.getElementById('lbn').onclick = () => show(at + 1);
+document.getElementById('lbx').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+}
+
+// Travel globe: orthographic d3 projection over Natural Earth land; dots on the far side are hidden
+{
+ const T = window.TRAVEL || [], svg = document.getElementById('globe'), tip = document.getElementById('tip');
+ const all = T.flatMap(([r, f, ps]) => ps.map(p => ({r, n: p[0], ic: p[3], ll: [p[2], p[1]]})));
+ const icon = n => `icons/${String(n).padStart(2, '0')}.png`;
+ document.getElementById('tcount').textContent = all.length + ' places in ' + (T.length - 1) + ' regions.';
+ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const flag = f => `<img class="flag" src="flags/${f}.svg" alt="" width="20" height="15">`;
+ const VIEWS = [['World', [20, 25], 1], ['India', [-82, -21], 3.2], ['South-East Asia', [-108, -5], 3.6], ['United States', [92, -37], 3.4]];
+ document.getElementById('views').innerHTML = VIEWS.map((v, i) => `<button type="button" data-v="${i}" aria-pressed="${i === 1}">${v[0]}</button>`).join('');
+ if (window.d3 && window.topojson) {
+  const g = d3.select(svg), proj = d3.geoOrthographic().clipAngle(90), path = d3.geoPath(proj);
+  let W = 600, k = 3.2, rot = [-82, -21], land = null, tipD = null;
+  const placeTip = () => { if (!tipD || d3.geoDistance(tipD.ll, proj.invert([W / 2, W / 2])) > 1.55) { tip.hidden = true; return; }
+   const p = proj(tipD.ll); tip.hidden = false; tip.style.left = p[0] / W * 100 + '%'; tip.style.top = p[1] / W * 100 + '%'; };
+  const sea = g.append('path').attr('class', 'sea'), grat = g.append('path').attr('class', 'grat').datum(d3.geoGraticule10());
+  const landP = g.append('path').attr('class', 'land'), dots = g.append('g');
+  const dot = dots.selectAll('circle').data(all).join('circle').attr('class', 'dot').attr('r', 5);
+  const draw = () => {
+   proj.scale(W / 2.1 * k).translate([W / 2, W / 2]).rotate(rot);
+   sea.attr('d', path({type: 'Sphere'})); grat.attr('d', path); if (land) landP.attr('d', path(land));
+   const c = proj.invert([W / 2, W / 2]);
+   dot.attr('display', d => d3.geoDistance(d.ll, c) < 1.55 ? null : 'none').attr('transform', d => 'translate(' + proj(d.ll) + ')');
+   placeTip();
+  };
+  const size = () => { W = svg.clientWidth || 600; svg.setAttribute('viewBox', `0 0 ${W} ${W}`); draw(); };
+  const ro = new ResizeObserver(size); ro.observe(svg);
+  const fly = (r2, k2) => { const ir = d3.interpolate(rot, r2), ik = d3.interpolate(k, k2);
+   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+   d3.transition().duration(reduce ? 0 : 1100).tween('fly', () => t => { rot = ir(t); k = ik(t); draw(); }); };
+  // mouse and pen only, so a finger on the globe still scrolls the page; no wheel handler, so the wheel always scrolls the page
+  g.call(d3.drag().touchable(false).on('drag', e => { const s = 70 / (W / 2.1 * k) * 1.4; rot = [rot[0] + e.dx * s * 0.8, Math.max(-80, Math.min(80, rot[1] - e.dy * s * 0.8))]; draw(); }));
+  const vbtns = () => document.querySelectorAll('#views button');
+  const setView = v => { vbtns().forEach((x, n) => x.setAttribute('aria-pressed', n === v)); fly(VIEWS[v][1], VIEWS[v][2]); };
+  document.getElementById('views').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(+b.dataset.v); });
+  const showTip = (d, on) => { tipD = on ? d : null; dot.classed('on', x => x === tipD);
+   if (tipD) tip.innerHTML = `<img src="${icon(d.ic)}" alt="" width="36" height="36">${esc(d.n)}`; placeTip(); };
+  // regions: a tab row, one card at a time; the globe keeps its framing and only highlights
+  const flag = f => `<img class="flag" src="flags/${f}.svg" alt="" width="20" height="15">`;
+  const regions = document.getElementById('regions'), card = document.getElementById('rcard');
+  regions.innerHTML = T.map(([r, f], i) => `<button type="button" role="tab" data-r="${i}" aria-selected="false">${flag(f)}${esc(r)}</button>`).join('');
+  const viewFor = f => f === 'us' ? 3 : ['th', 'vn', 'id'].includes(f) ? 2 : 1;
+  let cur = -1;
+  const pick = (i, from) => { i = (i + T.length) % T.length; const [r, f, ps] = T[i]; showTip(null, false);
+   regions.querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x.dataset.r == i));
+   card.innerHTML = `<header><h3>${flag(f)}${esc(r)}</h3><small>${ps.length} place${ps.length > 1 ? 's' : ''}</small><button type="button" data-step="-1" aria-label="Previous region">←</button><button type="button" data-step="1" aria-label="Next region">→</button></header>
+    <ul>${ps.map(p => `<li><button type="button" data-n="${esc(p[0])}"><img class="ic" src="${icon(p[3])}" alt="" width="60" height="60">${esc(p[0])}</button></li>`).join('')}</ul>`;
+   dot.classed('dim', d => d.r !== r).classed('sel', d => d.r === r);
+   const v = viewFor(f); if (cur === -1 || viewFor(T[cur][1]) !== v || from === 'view') setView(v);
+   cur = i;
+   if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.fromTo(card.querySelectorAll('.ic'), {scale: .5, opacity: 0}, {scale: 1, opacity: 1, duration: .35, stagger: .03, ease: 'back.out(2)'}); };
+  regions.addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (b) pick(+b.dataset.r); });
+  regions.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); pick(cur + (e.key === 'ArrowLeft' ? -1 : 1)); regions.querySelector('[aria-selected=true]').focus(); });
+  card.addEventListener('click', e => { const b = e.target.closest('button[data-step]'); if (b) pick(cur + +b.dataset.step); });
+  card.addEventListener('mouseover', e => { const b = e.target.closest('button[data-n]'); if (b) showTip(all.find(d => d.n === b.dataset.n), true); });
+  card.addEventListener('focusin', e => { const b = e.target.closest('button[data-n]'); if (b) showTip(all.find(d => d.n === b.dataset.n), true); });
+  card.addEventListener('mouseout', e => { if (e.target.closest('button[data-n]')) showTip(null, false); });
+  card.addEventListener('focusout', () => showTip(null, false));
+  card.addEventListener('mouseleave', () => showTip(null, false));
+  // dots: hover shows the place, click opens its region and marks it
+  dot.on('mouseenter', (e, d) => showTip(d, true)).on('mouseleave', () => showTip(null, false))
+   .on('click', (e, d) => { const i = T.findIndex(t => t[0] === d.r); if (i !== cur) pick(i); const b = card.querySelector(`button[data-n="${CSS.escape(d.n)}"]`); card.querySelectorAll('.on').forEach(x => x.classList.remove('on')); if (b) b.classList.add('on'); });
+  pick(1);
+  fetch('land.json').then(r => r.json()).then(t => { land = topojson.feature(t, t.objects.land); draw(); }).catch(() => {});
+ }
+}
+
+// Motion: pinned 3D Side B, scroll reveals, hero entrance, tilt, coverflow scrapbook, Lottie loops.
+{
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wide = matchMedia('(min-width: 861px)').matches;
+ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+ // Lottie: one JSON each, shared by every instance
+ const lot = {};
+ const load = n => lot[n] || (lot[n] = fetch('lottie/' + n + '.json').then(r => r.json()));
+ const play = (el, n, auto = true) => window.lottie && load(n).then(d => el._a = lottie.loadAnimation({container: el, renderer: 'svg', loop: true, autoplay: auto && !reduce, animationData: JSON.parse(JSON.stringify(d))})).catch(() => {});
+ const cue = document.getElementById('cue'); if (cue) play(cue, 'scroll');
+ const spin = document.getElementById('spin'); if (spin) play(spin, 'vinyl');
+ const rec = document.getElementById('rec'); if (rec) play(rec, 'vinyl');
+ document.querySelectorAll('.novis').forEach(el => play(el, 'vinyl'));
+ const eqs = [...document.querySelectorAll('.pnl .eq')]; eqs.forEach(el => play(el, 'eq', false));
+
+ // Side B: each panel's photos wipe up into place as it slides in from the right; the strip leans with scroll speed
+ const pnls = [...document.querySelectorAll('.pnl')], track = document.getElementById('track'), bar = document.getElementById('progbar');
+ const flow = () => {
+  const w = innerWidth;
+  for (const el of pnls) {
+   const r = el.getBoundingClientRect();
+   // fully revealed by the time a third of the post is on screen, in either scroll direction
+   el.querySelector('.ph').style.setProperty('--p', reduce ? 1 : clamp((w - r.left) / (r.width * .35), 0, 1).toFixed(3));
+   const eq = el.querySelector('.eq'); if (eq && eq._a) (r.left < w * .7 && r.right > w * .3) ? eq._a.play() : eq._a.pause();
+  }
+ };
+ if (window.gsap && window.ScrollTrigger && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  if (wide) {
+   const pw = document.getElementById('pinwrap'), span = () => track.scrollWidth - pw.clientWidth;
+   gsap.to(track, {x: () => -span(), ease: 'none', onUpdate: flow,
+    scrollTrigger: {trigger: '#pinwrap', start: () => 'top ' + document.querySelector('nav').offsetHeight + 'px', pin: true, scrub: .5, invalidateOnRefresh: true, end: () => '+=' + span(),
+     onUpdate: st => { bar.style.width = st.progress * 100 + '%'; gsap.to(track, {skewX: clamp(st.getVelocity() / -900, -2, 2), duration: .3, overwrite: 'auto', onComplete: () => gsap.to(track, {skewX: 0, duration: .5})}); }}});
+  } else document.getElementById('pinwrap').addEventListener('scroll', flow, {passive: true});
+  // hero entrance
+  gsap.timeline({defaults: {ease: 'power3.out', duration: 1}})
+   .from('.name .hi', {x: -80, opacity: 0})
+   .from('.name .en', {y: 90, opacity: 0, skewY: 7}, '-=.75')
+   .from('.hero .lede, .hero dl', {y: 30, opacity: 0, stagger: .12}, '-=.6')
+   .from('.snap', {y: 80, scale: .85, opacity: 0, duration: 1.3}, '-=1');
+  // headings slide in, Hindi first
+  gsap.utils.toArray('h2.dual').forEach(h => gsap.timeline({scrollTrigger: {trigger: h, start: 'top 97%'}})
+   .from(h.querySelector('.hi'), {x: -60, opacity: 0, duration: .8, ease: 'power3.out'})
+   .from(h.querySelector('.en'), {y: 50, opacity: 0, rotateX: -50, transformPerspective: 600, duration: .9, ease: 'power3.out'}, '-=.55'));
+  // progressive reveal for everything else
+  const rv = '.jobs li, .proj, .quotes blockquote, #scrap, .stats > div, .cards3 > div, .tl li, .np, .side h3, .edh, #elsewhere .in > div > div, .globe';
+  gsap.set(rv, {opacity: 0, y: 46, rotateX: -10, transformPerspective: 800, transformOrigin: '50% 0%'});
+  const show = b => gsap.to(b, {opacity: 1, y: 0, rotateX: 0, duration: .9, stagger: .07, ease: 'power3.out', overwrite: true});
+  ScrollTrigger.batch(rv, {start: 'top 97%', once: true, onEnter: show, onEnterBack: show, onLeave: show});
+  // travel icons pop in region by region
+  // Wrapped: years flip in like sleeves pulled from a crate
+  gsap.fromTo('.sleeve', {y: 60, rotate: -6, opacity: 0}, {y: 0, rotate: 0, opacity: 1, stagger: .07, duration: .8, ease: 'back.out(1.6)', clearProps: 'transform,opacity', scrollTrigger: {trigger: '#crate', start: 'top 97%'}});
+  addEventListener('load', () => ScrollTrigger.refresh());
+ }
+ flow();
+ // the clown photo tilts toward the pointer
+ const snap = document.querySelector('.snap');
+ if (snap && !reduce) { snap.addEventListener('pointermove', e => { const r = snap.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; snap.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`; });
+  snap.addEventListener('pointerleave', () => snap.style.transform = ''); }
+ // scrapbook strip: pages turn as they slide past
+ const scrap = document.getElementById('scrap');
+ // measured from layout (offsetLeft), never from the rotated boxes, so the turn cannot feed back on itself
+ const turn = () => { const c = scrap.scrollLeft + scrap.clientWidth / 2;
+  for (const b of scrap.children) { const d = clamp((b.offsetLeft - scrap.offsetLeft + b.offsetWidth / 2 - c) / scrap.clientWidth, -1, 1);
+   b.style.transform = `perspective(900px) rotateY(${-d * 28}deg) scale(${1 - Math.abs(d) * .1})`; } };
+ let tq = 0; const tick = () => { if (!tq) tq = requestAnimationFrame(() => { tq = 0; turn(); }); };
+ if (scrap && !reduce) { scrap.addEventListener('scroll', tick, {passive: true}); addEventListener('resize', tick); turn(); }
+}
+</script>
+</body>
+</html>

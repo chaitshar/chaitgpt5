@@ -1,0 +1,23 @@
+// [region, flag code, [[place, lat, lon, icon number in icons/]]]. Coordinates are approximate centres.
+window.TRAVEL = [
+ ["Home base","in",[["New Delhi",28.61,77.21,1]]],
+ ["Kashmir","in",[["Srinagar",34.08,74.8,2],["Sonmarg",34.3,75.29,3],["Gulmarg",34.05,74.38,4],["Pahalgam",34.02,75.32,5],["Vaishno Devi",33.03,74.95,6]]],
+ ["Himachal","in",[["Manali",32.24,77.19,7],["Kasol",32.01,77.31,8],["Shimla",31.1,77.17,9]]],
+ ["Uttarakhand","in",[["Haridwar",29.95,78.16,10],["Rishikesh",30.09,78.27,11],["Devprayag",30.15,78.6,12],["Lansdowne",29.84,78.68,13]]],
+ ["Chandigarh and Mohali","in",[["Sukhna Lake",30.742,76.818,14],["Rock Garden",30.752,76.807,15],["Mohali",30.7,76.72,16]]],
+ ["Haryana and NCR","in",[["Gurugram",28.46,77.03,17],["Noida",28.54,77.39,18],["Faridabad",28.41,77.32,19],["Palwal",28.14,77.33,20],["Kurukshetra",29.97,76.88,21],["Bhiwani",28.79,76.13,22],["Bijna",29.6,76.93,23]]],
+ ["Rajasthan","in",[["Jaipur",26.91,75.79,24],["Neemrana",27.99,76.39,25],["Alwar",27.55,76.6,26],["Udaipur",24.58,73.71,27]]],
+ ["Uttar Pradesh","in",[["Agra",27.18,78.01,28],["Lucknow",26.85,80.95,29],["Ayodhya",26.79,82.2,30]]],
+ ["The hills of the east","in",[["Gangtok",27.33,88.61,31],["Darjeeling",27.04,88.26,32],["Kalimpong",27.06,88.47,33],["Shillong",25.58,91.89,34],["Cherrapunji",25.27,91.73,35]]],
+ ["Mumbai","in",[["SPJIMR",19.129,72.835,36],["Andheri West",19.136,72.827,37],["Bandra",19.06,72.836,38],["Marine Drive",18.943,72.823,39],["South Bombay",18.915,72.825,40]]],
+ ["Hyderabad","in",[["Hyderabad",17.39,78.49,41],["Narsingi",17.384,78.357,42],["ISB campus",17.434,78.343,43]]],
+ ["Bengaluru","in",[["Marathahalli",12.956,77.701,44],["Indiranagar",12.971,77.641,45],["Koramangala",12.935,77.624,46],["IIM Bangalore",12.894,77.601,47],["Google Ananta",12.99,77.7,48]]],
+ ["Karnataka","in",[["Mysuru",12.3,76.64,49],["Coorg",12.42,75.74,50]]],
+ ["Kerala","in",[["Thiruvananthapuram",8.52,76.94,51],["Kovalam",8.4,76.98,52],["Varkala",8.74,76.7,53]]],
+ ["Tamil Nadu and Puducherry","in",[["Madurai",9.93,78.12,54],["Kodaikanal",10.24,77.49,55],["Thoothukudi",8.76,78.13,56],["Puducherry",11.93,79.83,57],["Paradise Beach",11.884,79.829,58],["Auroville",12.007,79.811,59],["Mahabalipuram",12.62,80.19,60]]],
+ ["Andaman Islands","in",[["Port Blair",11.62,92.73,61],["Neil Island",11.83,93.03,62],["Havelock Island",11.97,92.99,63]]],
+ ["Thailand","th",[["Bangkok",13.76,100.5,64],["Chiang Mai",18.79,98.99,65],["Koh Larn",12.92,100.78,66]]],
+ ["Vietnam","vn",[["Phu Quoc",10.23,103.96,67]]],
+ ["Indonesia","id",[["Jakarta",-6.21,106.85,68],["Uluwatu",-8.83,115.09,69],["Kuta",-8.72,115.17,70],["Seminyak",-8.69,115.16,71],["Nusa Penida",-8.73,115.54,72]]],
+ ["United States","us",[["Ardmore, Oklahoma",34.17,-97.14,73],["Fort Worth",32.76,-97.33,74],["Dallas",32.78,-96.8,75],["Columbus, Ohio",39.96,-83,76],["New York",40.71,-74.01,77],["Boston",42.36,-71.06,78]]],
+];
